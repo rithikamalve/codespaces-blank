@@ -1,0 +1,444 @@
+/* File Upload Interface Styles */
+.upload-container {
+  min-height: 100vh;
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+}
+
+.upload-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--primary);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--primary-foreground);
+}
+
+.logo-text {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.dashboard-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.dashboard-btn:hover {
+  background: rgba(74, 144, 226, 0.9);
+}
+
+.dashboard-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.upload-main {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+.upload-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.page-title h1 {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+}
+
+.page-title p {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  color: var(--muted-foreground);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.error-message,
+.success-message,
+.progress-message {
+  padding: 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  font-family: var(--font-body);
+}
+
+.error-message {
+  background: rgba(234, 88, 12, 0.1);
+  color: var(--error);
+  border: 1px solid rgba(234, 88, 12, 0.2);
+}
+
+.success-message {
+  background: rgba(52, 182, 122, 0.1);
+  color: var(--success);
+  border: 1px solid rgba(52, 182, 122, 0.2);
+}
+
+.progress-message {
+  background: rgba(74, 144, 226, 0.1);
+  color: var(--primary);
+  border: 1px solid rgba(74, 144, 226, 0.2);
+}
+
+.upload-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.upload-option {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 2);
+  padding: 2rem;
+  text-align: center;
+}
+
+.option-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.option-icon {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+}
+
+.option-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.option-description {
+  font-family: var(--font-body);
+  color: var(--muted-foreground);
+  margin-bottom: 2rem;
+}
+
+.google-sheets-btn {
+  width: 100%;
+  padding: 1rem 2rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-bottom: 1.5rem;
+}
+
+.google-sheets-btn:hover {
+  background: rgba(74, 144, 226, 0.9);
+}
+
+.file-drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  margin-bottom: 1.5rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.file-drop-zone:hover,
+.file-drop-zone.drag-over {
+  border-color: var(--primary);
+  background: rgba(74, 144, 226, 0.05);
+}
+
+.drop-zone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.upload-icon {
+  width: 3rem;
+  height: 3rem;
+  color: var(--muted-foreground);
+}
+
+.drop-text {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.drop-subtext {
+  font-family: var(--font-body);
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.browse-btn {
+  padding: 0.75rem 1.5rem;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.browse-btn:hover {
+  background: rgba(52, 182, 122, 0.9);
+}
+
+.format-info {
+  text-align: left;
+  background: rgba(74, 144, 226, 0.05);
+  padding: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(74, 144, 226, 0.1);
+}
+
+.format-info p {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin: 0.25rem 0;
+}
+
+.file-preview {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 2);
+  padding: 2rem;
+  margin-bottom: 3rem;
+}
+
+.file-preview h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+}
+
+.preview-info {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.file-name {
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.file-size {
+  font-family: var(--font-body);
+  color: var(--muted-foreground);
+}
+
+.preview-table-container {
+  overflow-x: auto;
+  margin-bottom: 2rem;
+}
+
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.preview-table th,
+.preview-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.preview-table th {
+  background: var(--muted);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.preview-table td {
+  color: var(--muted-foreground);
+}
+
+.preview-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.cancel-btn {
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cancel-btn:hover {
+  background: var(--muted);
+}
+
+.upload-btn {
+  padding: 0.75rem 1.5rem;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.upload-btn:hover {
+  background: rgba(52, 182, 122, 0.9);
+}
+
+.sample-format {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 2);
+  padding: 2rem;
+}
+
+.sample-format h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.sample-table-container {
+  overflow-x: auto;
+}
+
+.sample-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.sample-table th,
+.sample-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.sample-table th {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}
+
+.sample-table td {
+  color: var(--muted-foreground);
+}
+
+.sample-table tr:nth-child(even) {
+  background: rgba(74, 144, 226, 0.02);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .upload-options {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .header-content {
+    padding: 0 1rem;
+  }
+
+  .upload-content {
+    padding: 0 1rem;
+  }
+
+  .page-title h1 {
+    font-size: 2rem;
+  }
+
+  .upload-option {
+    padding: 1.5rem;
+  }
+
+  .preview-actions {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WealthGenie Setup Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body { padding: 2rem; max-width: 800px; margin: 0 auto; }
+        .setup-section { margin-bottom: 2rem; padding: 1.5rem; background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); }
+        .setup-section h2 { font-family: var(--font-heading); color: var(--foreground); margin-bottom: 1rem; }
+        .setup-section p, .setup-section li { font-family: var(--font-body); color: var(--muted-foreground); line-height: 1.6; }
+        .code-block { background: var(--muted); padding: 1rem; border-radius: var(--radius); font-family: var(--font-mono); font-size: 0.875rem; margin: 1rem 0; overflow-x: auto; }
+        .highlight { background: var(--primary); color: var(--primary-foreground); padding: 0.25rem 0.5rem; border-radius: calc(var(--radius) / 2); }
+    </style>
+</head>
+<body>
+    <h1 style="font-family: var(--font-heading); color: var(--foreground); text-align: center; margin-bottom: 2rem;">WealthGenie Setup Guide</h1>
+
+    <div class="setup-section">
+        <h2>🚀 Quick Start</h2>
+        <p>WealthGenie is a complete AI-powered personal finance web application built with vanilla HTML, CSS, JavaScript, and Flask backend.</p>
+        
+        <h3>Prerequisites</h3>
+        <ul>
+            <li>Python 3.8+ installed</li>
+            <li>Modern web browser (Chrome, Firefox, Safari, Edge)</li>
+            <li>Local development server capability</li>
+        </ul>
+    </div>
+
+    <div class="setup-section">
+        <h2>🔧 Backend Setup</h2>
+        
+        <h3>1. Install Python Dependencies</h3>
+        <div class="code-block">
+pip install flask flask-cors pandas openpyxl werkzeug sqlite3
+        </div>
+
+        <h3>2. Run the Flask Server</h3>
+        <div class="code-block">
+python scripts/app.py
+        </div>
+        
+        <p>The Flask server will start on <span class="highlight">http://localhost:5000</span></p>
+
+        <h3>3. Initialize Sample Data (Optional)</h3>
+        <p>Run the sample data SQL script to populate the database with test data:</p>
+        <div class="code-block">
+# The sample data will be automatically created when you run the Flask app
+# Or you can manually run the SQL commands in scripts/sample_data.sql
+        </div>
+    </div>
+
+    <div class="setup-section">
+        <h2>🌐 Frontend Setup</h2>
+        
+        <h3>1. Serve Static Files</h3>
+        <p>You can serve the HTML files using any local server. Here are a few options:</p>
+        
+        <h4>Option A: Python HTTP Server</h4>
+        <div class="code-block">
+# Python 3
+python -m http.server 8000
+
+# Then visit: http://localhost:8000
+        </div>
+
+        <h4>Option B: Node.js HTTP Server</h4>
+        <div class="code-block">
+npx http-server -p 8000
+        </div>
+
+        <h4>Option C: Live Server (VS Code Extension)</h4>
+        <p>Install the "Live Server" extension in VS Code and right-click on index.html → "Open with Live Server"</p>
+    </div>
+
+    <div class="setup-section">
+        <h2>📁 File Structure</h2>
+        <div class="code-block">
+WealthGenie/
+├── index.html              # Login page
+├── upload.html             # File upload interface
+├── dashboard.html          # Main dashboard
+├── styles.css              # Global styles
+├── upload.css              # Upload page styles
+├── dashboard.css           # Dashboard styles
+├── api-styles.css          # API-related styles
+├── auth.js                 # Authentication logic
+├── upload.js               # File upload logic
+├── dashboard.js            # Dashboard functionality
+├── api.js                  # Centralized API management
+├── scripts/
+│   ├── app.py             # Flask backend server
+│   └── sample_data.sql    # Sample database data
+└── README.html            # This setup guide
+        </div>
+    </div>
+
+    <div class="setup-section">
+        <h2>🔐 Demo Credentials</h2>
+        <p>For testing purposes, you can use these sample credentials:</p>
+        <div class="code-block">
+Email: demo@wealthgenie.com
+Password: demo123
+
+Or create a new account using the signup functionality.
+        </div>
+    </div>
+
+    <div class="setup-section">
+        <h2>📊 Features</h2>
+        <ul>
+            <li><strong>Authentication:</strong> Login/signup with session management</li>
+            <li><strong>File Upload:</strong> Excel/CSV financial data import</li>
+            <li><strong>Dashboard:</strong> Comprehensive financial analytics</li>
+            <li><strong>Charts:</strong> Interactive vanilla JS charts (no external libraries)</li>
+            <li><strong>AI Chatbot:</strong> Financial advice and query handling</li>
+            <li><strong>Responsive Design:</strong> Mobile-friendly interface</li>
+            <li><strong>Real-time Data:</strong> Live financial metrics and insights</li>
+        </ul>
+    </div>
+
+    <div class="setup-section">
+        <h2>🎨 Design System</h2>
+        <p>WealthGenie uses a professional finance-focused design system:</p>
+        <ul>
+            <li><strong>Typography:</strong> Roboto Slab (headings), Inter (UI), Source Code Pro (data)</li>
+            <li><strong>Colors:</strong> Soft blue primary, green accents, professional grays</li>
+            <li><strong>Layout:</strong> Responsive flexbox-based design</li>
+            <li><strong>Components:</strong> Consistent card-based interface</li>
+        </ul>
+    </div>
+
+    <div class="setup-section">
+        <h2>🔧 API Endpoints</h2>
+        <div class="code-block">
+POST /api/auth/login          # User authentication
+POST /api/auth/signup         # User registration
+POST /api/auth/logout         # User logout
+POST /api/upload              # File upload
+GET  /api/dashboard/overview  # Dashboard data
+GET  /api/analytics/income    # Income analytics
+GET  /api/analytics/expenses  # Expense analytics
+GET  /api/emis               # EMI/loan data
+GET  /api/ai/suggestions     # AI recommendations
+POST /api/chatbot            # Chatbot interaction
+        </div>
+    </div>
+
+    <div class="setup-section">
+        <h2>🚨 Troubleshooting</h2>
+        
+        <h3>CORS Issues</h3>
+        <p>If you encounter CORS errors, ensure the Flask server is running with CORS enabled (already configured in app.py).</p>
+        
+        <h3>Database Issues</h3>
+        <p>The SQLite database is automatically created. If you encounter issues, delete the wealthgenie.db file and restart the Flask server.</p>
+        
+        <h3>File Upload Issues</h3>
+        <p>Ensure your Excel/CSV files have the required columns: Date, Description, Category, Amount, Type</p>
+        
+        <h3>Chart Display Issues</h3>
+        <p>Charts are rendered using HTML5 Canvas. Ensure your browser supports Canvas and JavaScript is enabled.</p>
+    </div>
+
+    <div class="setup-section">
+        <h2>🎯 Next Steps</h2>
+        <ol>
+            <li>Start the Flask backend server</li>
+            <li>Serve the frontend files</li>
+            <li>Open <span class="highlight">http://localhost:8000</span> in your browser</li>
+            <li>Create an account or use demo credentials</li>
+            <li>Upload sample financial data</li>
+            <li>Explore the dashboard and AI features</li>
+        </ol>
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: var(--primary); color: var(--primary-foreground); border-radius: var(--radius);">
+        <h2 style="margin: 0 0 1rem 0;">Ready to Track Your Wealth? 💰</h2>
+        <p style="margin: 0; font-size: 1.125rem;">Start your financial journey with WealthGenie today!</p>
+    </div>
+</body>
+</html>

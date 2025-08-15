@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Financial Data - WealthGenie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="upload.css">
+</head>
+<body>
+    <div class="upload-container">
+        <!-- Header -->
+        <header class="upload-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <svg class="logo-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">WealthGenie</span>
+                </div>
+                <button class="dashboard-btn" onclick="goToDashboard()">
+                    <svg class="dashboard-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v0H8v0z"/>
+                    </svg>
+                    Dashboard
+                </button>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main class="upload-main">
+            <div class="upload-content">
+                <div class="page-title">
+                    <h1>Upload Your Financial Data</h1>
+                    <p>Import your financial transactions from Excel files or Google Sheets to get started with AI-powered insights.</p>
+                </div>
+
+                <!-- Status messages -->
+                <div id="error-message" class="error-message" style="display: none;"></div>
+                <div id="success-message" class="success-message" style="display: none;"></div>
+                <div id="progress-message" class="progress-message" style="display: none;"></div>
+
+                <!-- Upload options -->
+                <div class="upload-options">
+                    <!-- Google Sheets option -->
+                    <div class="upload-option">
+                        <div class="option-header">
+                            <svg class="option-icon google-icon" viewBox="0 0 24 24">
+                                <path fill="#34A853" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#4285F4" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </svg>
+                            <h3>Google Sheets</h3>
+                        </div>
+                        <p class="option-description">Import financial data directly from your Google Sheets</p>
+                        <button class="google-sheets-btn" onclick="handleGoogleSheetsImport()">
+                            Import from Google Drive
+                        </button>
+                        <div class="format-info">
+                            <p><strong>Required columns:</strong> Date, Description, Category, Amount, Type</p>
+                        </div>
+                    </div>
+
+                    <!-- Excel upload option -->
+                    <div class="upload-option">
+                        <div class="option-header">
+                            <svg class="option-icon excel-icon" viewBox="0 0 24 24">
+                                <path fill="#217346" d="M23 1.5v21l-8.5-1.5V3L23 1.5z"/>
+                                <path fill="#185C37" d="M14.5 3v18L6 22.5V1.5L14.5 3z"/>
+                                <path fill="#21A366" d="M6 1.5v21L1 21V3l5-1.5z"/>
+                                <path fill="#FFFFFF" d="M16.5 7.5h4v1.5h-4V7.5zm0 3h4V12h-4v-1.5zm0 3h4V15h-4v-1.5z"/>
+                            </svg>
+                            <h3>Excel File</h3>
+                        </div>
+                        <p class="option-description">Upload Excel (.xlsx) or CSV files from your computer</p>
+                        
+                        <!-- File drop zone -->
+                        <div class="file-drop-zone" id="dropZone">
+                            <div class="drop-zone-content">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                </svg>
+                                <p class="drop-text">Drag and drop your file here</p>
+                                <p class="drop-subtext">or</p>
+                                <button class="browse-btn" onclick="document.getElementById('fileInput').click()">
+                                    Browse Files
+                                </button>
+                            </div>
+                            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display: none;">
+                        </div>
+
+                        <div class="format-info">
+                            <p><strong>Supported formats:</strong> .xlsx, .xls, .csv</p>
+                            <p><strong>Required columns:</strong> Date, Description, Category, Amount, Type</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- File preview section -->
+                <div id="filePreview" class="file-preview" style="display: none;">
+                    <h3>File Preview</h3>
+                    <div class="preview-info">
+                        <span id="fileName" class="file-name"></span>
+                        <span id="fileSize" class="file-size"></span>
+                    </div>
+                    <div class="preview-table-container">
+                        <table id="previewTable" class="preview-table">
+                            <thead id="previewTableHead"></thead>
+                            <tbody id="previewTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="preview-actions">
+                        <button class="cancel-btn" onclick="cancelUpload()">Cancel</button>
+                        <button class="upload-btn" onclick="confirmUpload()">Upload Data</button>
+                    </div>
+                </div>
+
+                <!-- Sample format section -->
+                <div class="sample-format">
+                    <h3>Sample Data Format</h3>
+                    <div class="sample-table-container">
+                        <table class="sample-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2024-01-15</td>
+                                    <td>Salary Credit</td>
+                                    <td>Salary</td>
+                                    <td>60000</td>
+                                    <td>Income</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-18</td>
+                                    <td>Grocery Shopping</td>
+                                    <td>Grocery</td>
+                                    <td>4500</td>
+                                    <td>Expense</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-20</td>
+                                    <td>Restaurant Bill</td>
+                                    <td>Food</td>
+                                    <td>2800</td>
+                                    <td>Expense</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="upload.js"></script>
+</body>
+</html>

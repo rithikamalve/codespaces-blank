@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - WealthGenie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo">
+                        <svg class="logo-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">WealthGenie</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <button class="nav-link active" data-section="overview">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v0H8v0z"/>
+                            </svg>
+                            <span class="nav-text">Overview</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-section="income">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12"/>
+                            </svg>
+                            <span class="nav-text">Income</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-section="expenses">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 13l-5 5m0 0l-5-5m5 5V6"/>
+                            </svg>
+                            <span class="nav-text">Expenses</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-section="savings">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                            <span class="nav-text">Savings</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-section="categories">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                            <span class="nav-text">Categories</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-section="emis">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                            </svg>
+                            <span class="nav-text">EMIs & Loans</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-section="suggestions">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                            </svg>
+                            <span class="nav-text">AI Suggestions</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <svg class="avatar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="userName">User</span>
+                        <span class="user-email" id="userEmail">user@example.com</span>
+                    </div>
+                </div>
+                <div class="sidebar-actions">
+                    <button class="action-btn" onclick="goToUpload()">
+                        <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                        Upload Data
+                    </button>
+                    <button class="action-btn" onclick="logout()">
+                        <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <svg class="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <div class="header-title">
+                    <h1 id="sectionTitle">Financial Overview</h1>
+                    <p id="sectionSubtitle">Track your financial health at a glance</p>
+                </div>
+                <div class="header-actions">
+                    <button class="refresh-btn" onclick="refreshData()">
+                        <svg class="refresh-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        Refresh
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content sections -->
+            <div class="content-wrapper">
+                <!-- Overview Section -->
+                <section id="overview-section" class="content-section active">
+                    <div class="overview-grid">
+                        <div class="metric-card income-card">
+                            <div class="metric-header">
+                                <h3>Total Income</h3>
+                                <svg class="metric-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12"/>
+                                </svg>
+                            </div>
+                            <div class="metric-value" id="totalIncome">₹0</div>
+                            <div class="metric-change positive" id="incomeChange">+0%</div>
+                        </div>
+
+                        <div class="metric-card expense-card">
+                            <div class="metric-header">
+                                <h3>Total Expenses</h3>
+                                <svg class="metric-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 13l-5 5m0 0l-5-5m5 5V6"/>
+                                </svg>
+                            </div>
+                            <div class="metric-value" id="totalExpenses">₹0</div>
+                            <div class="metric-change negative" id="expenseChange">+0%</div>
+                        </div>
+
+                        <div class="metric-card savings-card">
+                            <div class="metric-header">
+                                <h3>Net Savings</h3>
+                                <svg class="metric-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                            </div>
+                            <div class="metric-value" id="netSavings">₹0</div>
+                            <div class="metric-change" id="savingsChange">0%</div>
+                        </div>
+
+                        <div class="metric-card emi-card">
+                            <div class="metric-header">
+                                <h3>Monthly EMIs</h3>
+                                <svg class="metric-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                                </svg>
+                            </div>
+                            <div class="metric-value" id="totalEMI">₹0</div>
+                            <div class="metric-change" id="emiCount">0 loans</div>
+                        </div>
+                    </div>
+
+                    <div class="overview-charts">
+                        <div class="chart-card">
+                            <h3>Monthly Trend</h3>
+                            <div class="chart-container" id="monthlyTrendChart">
+                                <div class="chart-placeholder">Chart will be loaded here</div>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Category Breakdown</h3>
+                            <div class="chart-container" id="categoryBreakdownChart">
+                                <div class="chart-placeholder">Chart will be loaded here</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Income Section -->
+                <section id="income-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Income Analytics</h2>
+                        <div class="filter-controls">
+                            <select class="filter-select" id="incomeYearFilter">
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                            </select>
+                            <select class="filter-select" id="incomeMonthFilter">
+                                <option value="all">All Months</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="income-metrics">
+                        <div class="metric-card">
+                            <h4>Total Income</h4>
+                            <div class="metric-value" id="incomeTotal">₹0</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Average Monthly</h4>
+                            <div class="metric-value" id="incomeAverage">₹0</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Growth Rate</h4>
+                            <div class="metric-value" id="incomeGrowth">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="income-charts">
+                        <div class="chart-card full-width">
+                            <h3>Monthly Income Trend</h3>
+                            <div class="chart-container" id="incomeLineChart">
+                                <div class="chart-placeholder">Income trend chart will be loaded here</div>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Income Sources</h3>
+                            <div class="chart-container" id="incomeSourcesChart">
+                                <div class="chart-placeholder">Income sources chart will be loaded here</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Expenses Section -->
+                <section id="expenses-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Expense Analytics</h2>
+                        <div class="filter-controls">
+                            <select class="filter-select" id="expenseYearFilter">
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                            </select>
+                            <select class="filter-select" id="expenseMonthFilter">
+                                <option value="all">All Months</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="expense-highlights">
+                        <div class="highlight-card">
+                            <h4>Highest Category</h4>
+                            <div class="highlight-value" id="highestCategory">-</div>
+                        </div>
+                        <div class="highlight-card">
+                            <h4>Largest Expense</h4>
+                            <div class="highlight-value" id="largestExpense">₹0</div>
+                        </div>
+                        <div class="highlight-card">
+                            <h4>Daily Average</h4>
+                            <div class="highlight-value" id="dailyAverage">₹0</div>
+                        </div>
+                    </div>
+
+                    <div class="expense-charts">
+                        <div class="chart-card full-width">
+                            <h3>Monthly Expense Trend</h3>
+                            <div class="chart-container" id="expenseLineChart">
+                                <div class="chart-placeholder">Expense trend chart will be loaded here</div>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Category Breakdown</h3>
+                            <div class="chart-container" id="expenseCategoriesChart">
+                                <div class="chart-placeholder">Category breakdown chart will be loaded here</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Savings Section -->
+                <section id="savings-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Savings Tracker</h2>
+                    </div>
+
+                    <div class="savings-overview">
+                        <div class="savings-rate-card">
+                            <h3>Savings Rate</h3>
+                            <div class="savings-rate-meter" id="savingsRateMeter">
+                                <div class="meter-value" id="savingsRateValue">0%</div>
+                                <div class="meter-status" id="savingsRateStatus">Getting Started</div>
+                            </div>
+                        </div>
+                        <div class="income-expense-comparison">
+                            <h3>Income vs Expenses</h3>
+                            <div class="comparison-bars" id="comparisonBars">
+                                <div class="comparison-bar income-bar">
+                                    <span class="bar-label">Income</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" id="incomeBar"></div>
+                                    </div>
+                                    <span class="bar-value" id="incomeBarValue">₹0</span>
+                                </div>
+                                <div class="comparison-bar expense-bar">
+                                    <span class="bar-label">Expenses</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" id="expenseBar"></div>
+                                    </div>
+                                    <span class="bar-value" id="expenseBarValue">₹0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="savings-goals">
+                        <h3>Savings Goals</h3>
+                        <div class="goals-grid" id="savingsGoals">
+                            <div class="goal-card">
+                                <h4>Emergency Fund</h4>
+                                <div class="goal-progress">
+                                    <div class="progress-circle" data-progress="50">
+                                        <div class="progress-value">50%</div>
+                                    </div>
+                                </div>
+                                <div class="goal-details">
+                                    <span class="goal-current">₹1,50,000</span>
+                                    <span class="goal-target">/ ₹3,00,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Categories Section -->
+                <section id="categories-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Category-wise Spending</h2>
+                    </div>
+
+                    <div class="categories-overview">
+                        <div class="chart-card">
+                            <h3>Spending Distribution</h3>
+                            <div class="chart-container" id="categoryPieChart">
+                                <div class="chart-placeholder">Category pie chart will be loaded here</div>
+                            </div>
+                        </div>
+                        <div class="categories-list">
+                            <h3>Category Breakdown</h3>
+                            <div class="category-items" id="categoryItems">
+                                <!-- Category items will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- EMIs Section -->
+                <section id="emis-section" class="content-section">
+                    <div class="section-header">
+                        <h2>EMIs & Loan Tracker</h2>
+                    </div>
+
+                    <div class="emi-summary">
+                        <div class="metric-card">
+                            <h4>Total Monthly EMI</h4>
+                            <div class="metric-value" id="totalMonthlyEMI">₹0</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Active Loans</h4>
+                            <div class="metric-value" id="activeLoans">0</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>EMI Burden</h4>
+                            <div class="metric-value" id="emiBurden">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="emi-list">
+                        <h3>Active EMIs</h3>
+                        <div class="emi-table-container">
+                            <table class="emi-table" id="emiTable">
+                                <thead>
+                                    <tr>
+                                        <th>Loan Name</th>
+                                        <th>Monthly EMI</th>
+                                        <th>Remaining</th>
+                                        <th>Progress</th>
+                                        <th>Total Remaining</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="emiTableBody">
+                                    <!-- EMI rows will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Suggestions Section -->
+                <section id="suggestions-section" class="content-section">
+                    <div class="section-header">
+                        <h2>AI-Powered Suggestions</h2>
+                    </div>
+
+                    <div class="financial-health-score">
+                        <h3>Financial Health Score</h3>
+                        <div class="health-score-container">
+                            <div class="score-circle" id="healthScoreCircle">
+                                <div class="score-value" id="healthScoreValue">75</div>
+                                <div class="score-label">Good</div>
+                            </div>
+                            <div class="score-breakdown">
+                                <div class="score-item">
+                                    <span class="score-category">Savings Rate</span>
+                                    <div class="score-bar">
+                                        <div class="score-fill" style="width: 70%"></div>
+                                    </div>
+                                    <span class="score-points">70/100</span>
+                                </div>
+                                <div class="score-item">
+                                    <span class="score-category">Debt Management</span>
+                                    <div class="score-bar">
+                                        <div class="score-fill" style="width: 80%"></div>
+                                    </div>
+                                    <span class="score-points">80/100</span>
+                                </div>
+                                <div class="score-item">
+                                    <span class="score-category">Spending Control</span>
+                                    <div class="score-bar">
+                                        <div class="score-fill" style="width: 75%"></div>
+                                    </div>
+                                    <span class="score-points">75/100</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="suggestions-list">
+                        <h3>Personalized Recommendations</h3>
+                        <div class="suggestions-grid" id="suggestionsGrid">
+                            <!-- Suggestions will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- AI Chatbot -->
+        <div class="chatbot-container" id="chatbotContainer">
+            <button class="chatbot-toggle" id="chatbotToggle">
+                <svg class="chatbot-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+            </button>
+            <div class="chatbot-panel" id="chatbotPanel">
+                <div class="chatbot-header">
+                    <h4>AI Financial Assistant</h4>
+                    <button class="chatbot-close" id="chatbotClose">
+                        <svg class="close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="chatbot-messages" id="chatbotMessages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            Hi! I'm your AI financial assistant. Ask me about your spending patterns, savings goals, or get personalized financial advice!
+                        </div>
+                    </div>
+                </div>
+                <div class="chatbot-input">
+                    <input type="text" id="chatbotInput" placeholder="Ask me about your finances...">
+                    <button class="send-btn" id="chatbotSend">
+                        <svg class="send-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
